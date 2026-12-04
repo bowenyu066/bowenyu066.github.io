@@ -1,37 +1,50 @@
 ---
 import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PublicationItem from '../../components/PublicationItem.astro';
 
-const publications = await getCollection('publications');
-const highlighted = publications
-  .filter((publication) => publication.data.highlighted)
-  .sort((a, b) => (a.data.highlightOrder ?? 999) - (b.data.highlightOrder ?? 999));
-const fullList = [...publications].sort((a, b) => b.data.arxivDate.valueOf() - a.data.arxivDate.valueOf());
+const publicationTime = ({ data }: CollectionEntry<'publications'>) =>
+  (data.kind === 'essay' ? data.publicationDate : (data.publicationDate ?? data.arxivDate)).getTime();
+
+const publications = (await getCollection('publications'))
+  .sort((a, b) => publicationTime(b) - publicationTime(a));
+const journalArticles = publications.filter(({ data }) => data.kind === 'paper' && data.venue);
+const preprints = publications.filter(({ data }) => data.kind === 'paper' && !data.venue);
+const essays = publications.filter(({ data }) => data.kind === 'essay');
 ---
 
 <BaseLayout title="Publications | Bowen Yu" description="Publications by Bowen Yu." page="publications">
   <main>
-    <section class="section">
+    <section class="section publications-heading">
       <h1>Publications</h1>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <h2>Selected</h2>
+        <h2>Journal Articles</h2>
       </div>
-      <ol class="pub-list" data-numbered="true">
-        {highlighted.map((publication) => <PublicationItem publication={publication} />)}
-      </ol>
+      <ul class="pub-list">
+        {journalArticles.map((publication) => <PublicationItem publication={publication} />)}
+      </ul>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <h2>All publications</h2>
+        <h2>Preprints</h2>
       </div>
-      <ol class="pub-list" data-numbered="true">
-        {fullList.map((publication) => <PublicationItem publication={publication} />)}
-      </ol>
+      <ul class="pub-list">
+        {preprints.map((publication) => <PublicationItem publication={publication} />)}
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Research Essay</h2>
+      </div>
+      <ul class="pub-list">
+        {essays.map((publication) => <PublicationItem publication={publication} />)}
+      </ul>
     </section>
   </main>
 </BaseLayout>

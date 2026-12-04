@@ -306,6 +306,10 @@ p {
 
 /* Publication list */
 
+.publications-heading {
+  padding-bottom: 0;
+}
+
 .pub-list {
   list-style: none;
   margin: 0;
@@ -362,6 +366,10 @@ p {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.essay-thumb {
+  aspect-ratio: 16 / 9;
 }
 
 .pub-body h3 {
@@ -723,11 +731,6 @@ p {
 /* Responsive */
 
 @media (max-width: 720px) {
-  .site-header {
-    flex-wrap: wrap;
-    row-gap: 0.5rem;
-  }
-
   .hero {
     grid-template-columns: 1fr;
     gap: 1.6rem;
@@ -779,9 +782,19 @@ p {
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
+  .site-header-inner {
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+  }
+
+  .brand {
+    white-space: nowrap;
+  }
+
   .nav-links {
-    gap: 0.85rem;
+    flex-wrap: wrap;
+    gap: 0.25rem clamp(0.35rem, 1.8vw, 0.85rem);
     font-size: 0.9rem;
   }
 }

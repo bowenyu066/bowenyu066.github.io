@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { lifeTopics } from '../../data/life';
+---
+
+<BaseLayout title="Life | Bowen Yu" description="Running, films, rhythm games, and languages." page="life">
+  <main>
+    <section class="section">
+      <h1>Life</h1>
+
+      <ul class="life-topics">
+        {lifeTopics.map((topic) => (
+          <li>
+            <a class="life-topic" href={`/life/${topic.slug}/`} aria-labelledby={`${topic.slug}-title`}>
+              <h2 id={`${topic.slug}-title`}>{topic.title}</h2>
+              <img src={`/images/life/${topic.slug}.webp`} alt={topic.alt} decoding="async">
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <details class="photo-credits">
+        <summary>Photo credits</summary>
+        <ul>
+          {lifeTopics.map((topic) => (
+            <li><a href={topic.source}>{topic.title} photo by {topic.creator}</a>, <a href={topic.licenseUrl}>{topic.license}</a></li>
+          ))}
+        </ul>
+        <p>Images resized and cropped for display.</p>
+      </details>
+
+      <p class="life-more">...and more to come!</p>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .life-topics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 1.6rem;
+    list-style: none;
+    margin: 2.25rem 0 1.5rem;
+    padding: 0;
+  }
+
+  .life-topic {
+    display: block;
+    text-decoration: none;
+  }
+
+  .life-topic h2,
+  .life-more {
+    font-size: 1.4rem;
+  }
+
+  .life-topic h2 {
+    margin-bottom: 0.6rem;
+  }
+
+  .life-topic:is(:hover, :focus-visible) h2 {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .life-topic img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    background: var(--surface-2);
+  }
+
+  .photo-credits {
+    color: var(--muted);
+  }
+
+  .photo-credits summary {
+    cursor: pointer;
+    width: fit-content;
+  }
+
+  .life-more {
+    font-weight: 700;
+    margin: 2.25rem 0 0;
+  }
+
+  @media (max-width: 600px) {
+    .life-topics {
+      grid-template-columns: 1fr;
+      gap: 1.65rem;
+      margin-top: 1.65rem;
+    }
+  }
+</style>

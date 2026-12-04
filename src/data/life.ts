@@ -1,0 +1,38 @@
+export const lifeTopics = [
+  {
+    slug: 'running',
+    title: 'Running',
+    alt: 'Runners passing mile 19 of the 2021 Boston Marathon',
+    source: 'https://commons.wikimedia.org/wiki/File:Runners_at_Mile_19_Boston_Marathon_2021.agr.jpg',
+    creator: 'ArnoldReinhold',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  {
+    slug: 'films',
+    title: 'Films',
+    alt: 'A 35 mm projector showing Bicycle Thieves in a cinema booth',
+    source: 'https://commons.wikimedia.org/wiki/File:Projecteur_cin%C3%A9matographique_35mm.jpg',
+    creator: 'Roman Bonnefoy',
+    license: 'CC BY-SA 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  },
+  {
+    slug: 'rhythm-games',
+    title: 'Rhythm Games',
+    alt: 'CHUNITHM and other rhythm-game cabinets in an arcade showroom',
+    source: 'https://commons.wikimedia.org/wiki/File:20250913_Arcade_cabinets_in_Wahlap_Technology.jpg',
+    creator: 'Yumeto',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  {
+    slug: 'languages',
+    title: 'Languages',
+    alt: 'Pages from an old Japanese–English dictionary',
+    source: 'https://commons.wikimedia.org/wiki/File:Old_japanese_dictionary_(3998147057).jpg',
+    creator: 'P K',
+    license: 'CC BY 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+  },
+];

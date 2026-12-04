@@ -6,9 +6,9 @@ image: "/images/publications/RLJC.png"
 imageAlt: "RL-guided critical current workflow demonstration"
 summary: "Combining reinforcement learning (RL) with time-dependent Ginzburg-Landau (TDGL) simulations to autonomously optimize defect configurations for high-temperature superconductors"
 arxivDate: 2025-10-25
-status: "In review"
+venue: "Newton"
+status: "Accepted"
 arxivUrl: "https://arxiv.org/abs/2510.22424"
-paperUrl: "https://arxiv.org/abs/2510.22424"
 highlighted: false
 ---
 
