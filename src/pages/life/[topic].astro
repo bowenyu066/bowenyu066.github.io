@@ -10,6 +10,7 @@ export function getStaticPaths() {
 }
 
 const { title } = Astro.props;
+const isRunning = Astro.params.topic === 'running';
 ---
 
 <BaseLayout title={`${title} | Bowen Yu`} page="life">
@@ -17,6 +18,15 @@ const { title } = Astro.props;
     <section class="section">
       <a class="back-link" href="/life/">← Life</a>
       <h1>{title}</h1>
+      {isRunning && (
+        <div class="prose">
+          <p>I enjoy long-distance running. This page is a place for a few race notes, including the parts a finish time doesn't tell you.</p>
+
+          <h2><a href="https://www.baa.org/races/boston-half/">Boston Half</a></h2>
+          <p><time datetime="2026-11-08">November 8, 2026</time> · Half marathon · About 1:51</p>
+          <p>I ran this in my old bright-green Saucony Kinvaras. My plan was to keep the pace steady on the hills and speed up in the second half. By kilometer 20, I had nothing left for a kick, but I held on and met my goal.</p>
+        </div>
+      )}
     </section>
   </main>
 </BaseLayout>
