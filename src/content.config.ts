@@ -1,24 +1,34 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+const publicationFields = z.object({
+  title: z.string(),
+  authors: z.string(),
+  image: z.string(),
+  imageAlt: z.string().optional(),
+  summary: z.string(),
+  highlighted: z.boolean().default(false),
+  highlightOrder: z.number().optional(),
+});
+
 const publications = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/publications' }),
-  schema: z.object({
-    title: z.string(),
-    authors: z.string(),
-    authorNote: z.string().optional(),
-    image: z.string(),
-    imageAlt: z.string().optional(),
-    summary: z.string(),
-    arxivDate: z.coerce.date(),
-    publicationDate: z.coerce.date().optional(),
-    venue: z.string().optional(),
-    status: z.string().default('In review'),
-    arxivUrl: z.string().url().optional(),
-    paperUrl: z.string().url().optional(),
-    highlighted: z.boolean().default(false),
-    highlightOrder: z.number().optional(),
-  }),
+  schema: z.union([
+    publicationFields.extend({
+      kind: z.literal('essay'),
+      publicationDate: z.coerce.date(),
+    }),
+    publicationFields.extend({
+      kind: z.literal('paper').default('paper'),
+      authorNote: z.string().optional(),
+      arxivDate: z.coerce.date(),
+      publicationDate: z.coerce.date().optional(),
+      venue: z.string().optional(),
+      status: z.string().default('In review'),
+      arxivUrl: z.string().url().optional(),
+      paperUrl: z.string().url().optional(),
+    }),
+  ]),
 });
 
 const blogs = defineCollection({

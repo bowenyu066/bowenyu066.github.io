@@ -33,9 +33,10 @@ for (const options of [{ fail: true }, { count: '<img>' }, { count: null }]) ass
 function htmlFiles(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? htmlFiles(`${dir}/${entry.name}`) : entry.name.endsWith('.html') ? [`${dir}/${entry.name}`] : []);
 }
-const pages = htmlFiles('dist').filter(path => !path.startsWith('dist/sparky/'));
-for (const path of pages) {
-  const html = readFileSync(path, 'utf8');
+const pages = htmlFiles('dist')
+  .map(path => ({ path, html: readFileSync(path, 'utf8') }))
+  .filter(({ html }) => !/<meta\b[^>]*\bhttp-equiv=["']refresh["']/i.test(html));
+for (const { path, html } of pages) {
   assert.equal((html.match(/src="\/analytics.js\?v=2"/g) || []).length, 1, path);
   assert.ok(html.includes('data-page-views'), path);
 }

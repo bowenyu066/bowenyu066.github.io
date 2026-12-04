@@ -31,7 +31,7 @@ src/
   layouts/          # BaseLayout (header, footer, theme toggle)
   styles/site.css   # the entire visual design
 public/
-  files/cv.pdf      # the CV the nav links to
+  files/cv.pdf      # two-page Academic CV, linked in the nav
   images/           # publication, blog, profile, favicon assets
 ```
 
@@ -49,8 +49,8 @@ imageAlt: "Short image description"
 summary: "One or two sentences shown on publication lists."
 arxivDate: 2026-01-15
 publicationDate: 2026-04-20      # omit if not yet published
-venue: "Journal or Conference"   # omit if not yet published
-status: "Published"               # default "In review"
+venue: "Journal or Conference"   # set for accepted or published articles
+status: "Published"              # "Accepted" before publication; default "In review"
 arxivUrl: "https://arxiv.org/abs/..."
 paperUrl: "https://..."
 highlighted: true
@@ -62,10 +62,12 @@ Detailed abstract or notes go here.
 
 Rules:
 
-- `arxivDate` is required and orders the full publication list (newest first).
-- If only on arXiv, omit `publicationDate` and `venue`; the list shows `In review`.
-- If published, set `publicationDate` and `venue`; both dates show.
-- `highlighted: true` puts the paper in **Selected**; `highlightOrder` sets the order.
+- `arxivDate` is required for papers and orders the preprints (newest first).
+- For a preprint, omit `publicationDate` and `venue`.
+- For a research essay, set `kind: essay` and `publicationDate`.
+- For an accepted article, set `venue` and `status: "Accepted"`. Add `publicationDate` and the article URL when published.
+- `highlighted: true` puts the paper in **Selected publications** on the homepage. `highlightOrder` sets the paper order.
+- Add a `## My Contribution` section in the Markdown body when there is a specific contribution to describe.
 
 ## Add a blog post
 
@@ -131,7 +133,7 @@ Use `highlighted: true` to show the project on the homepage. `highlightOrder` co
 
 ## CV
 
-Replace `public/files/cv.pdf` when the CV changes. The nav opens it directly in a new tab.
+Replace `public/files/cv.pdf` when the Academic CV changes. The nav opens the two-page PDF directly in a new tab.
 
 ## Comments and theme
 

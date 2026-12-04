@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { lifeTopics } from '../../data/life';
+
+export function getStaticPaths() {
+  return lifeTopics.map((topic) => ({
+    params: { topic: topic.slug },
+    props: { title: topic.title },
+  }));
+}
+
+const { title } = Astro.props;
+---
+
+<BaseLayout title={`${title} | Bowen Yu`} page="life">
+  <main>
+    <section class="section">
+      <a class="back-link" href="/life/">← Life</a>
+      <h1>{title}</h1>
+    </section>
+  </main>
+</BaseLayout>

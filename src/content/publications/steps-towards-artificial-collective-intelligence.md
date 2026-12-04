@@ -1,8 +1,9 @@
 ---
 title: Steps Towards Artificial Collective Intelligence
-date: 2026-11-23
+kind: essay
+publicationDate: 2026-11-23
 authors: Zhenting Qi, Baiyu Zhu, Bowen Yu, Guowei Xu, Xingjian Bai, Qiyao Liang, Fuming Yang, and Yilun Du
-excerpt: "How would hundreds of millions of AI agents interact?"
+summary: "Why multi-agent systems stop improving as they grow, how agents might learn to coordinate, and how to test whether their collective capabilities scale."
 image: /images/posts/steps-towards-artificial-collective-intelligence/card.jpg
 imageAlt: "Clusters of recursive agents"
 highlighted: true

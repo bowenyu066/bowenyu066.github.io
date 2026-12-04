@@ -16,9 +16,8 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 const data = entry.data;
-const isEssaySummary = entry.id === 'steps-towards-artificial-collective-intelligence';
 const topHeadingDepth = Math.min(...headings.map((heading) => heading.depth));
-const readingMinutes = isEssaySummary ? undefined : estimateReadingMinutes(entry.body ?? '');
+const readingMinutes = estimateReadingMinutes(entry.body ?? '');
 const formatDate = (date) => new Intl.DateTimeFormat('en', {
   year: 'numeric',
   month: 'long',
@@ -41,7 +40,7 @@ function estimateReadingMinutes(markdown: string) {
 }
 ---
 
-<BaseLayout title={`${data.title} | Bowen Yu`} description={data.excerpt} page="blogs" comments={!isEssaySummary}>
+<BaseLayout title={`${data.title} | Bowen Yu`} description={data.excerpt} page="blogs">
   <main>
     <article class="article">
       <a class="back-link" href="/blogs/">← Blogs</a>
