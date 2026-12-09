@@ -57,6 +57,6 @@ My favorite moment came during our final presentation. With Sparkie in the meeti
 
 The very first version came together over one weekend at HackMIT 2026, and it already split the voice conversation from the background work. A voice agent handled the talking, Deepgram transcribed everyone into a shared workspace, a backend agent picked up any task that needed tools or files, and a fast model decided in under a second whether Sparkie should respond at all. Check out the [demo video](https://youtu.be/-kOeUK9_kIs) for a real meeting from that weekend, and the [hackathon presentation](/sparkie/) too!
 
-Huge shout out to my wonderful teammates: [Yeyin Zhu](https://github.com/Evaaaz) and [Zehua Wang](https://github.com/zehuaw1) for taking Sparkie much further in 6.S978, and [@Hope7Happiness](https://github.com/Hope7Happiness) and [@YIFANK](https://github.com/YIFANK) for building the first version with me at HackMIT. If you'd like to collaborate on Sparkie, feel free to reach out!
+Huge shout out to my wonderful teammates: [Yeyin Zhu](https://www.linkedin.com/in/yeyin-zhu-571b072a4/) and [Zehua Wang](https://zehuaw1.github.io/) for taking Sparkie much further in 6.S978, and [@Hope7Happiness](https://github.com/Hope7Happiness) and [@YIFANK](https://github.com/YIFANK) for building the first version with me at HackMIT. If you'd like to collaborate on Sparkie, feel free to reach out!
 
 ![Group photo of the HackMIT Sparkie team](/images/projects/sparkie/group-photo.jpeg)
