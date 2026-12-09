@@ -1,9 +1,10 @@
 ---
-title: "Sparkie (HackMIT 2026)"
+title: "Sparkie"
 date: 2026-09-20
-excerpt: "An AI meeting agent that listens, speaks, and GETS WORK DONE in video calls."
-image: "/images/projects/sparkie/real-demo.png"
-imageAlt: "Sparkie workspace with meeting context, background tasks, and a generated report"
+updated: 2026-12-09
+excerpt: "A voice agent that takes part in Zoom meetings like a colleague, from HackMIT 2026 to our MIT 6.S978 final project."
+image: "/images/projects/sparkie/board.png"
+imageAlt: "Sparkie's meeting board, with what Sparkie last said, the work it is doing, and the open needs in the meeting"
 showHeroImage: false
 highlighted: true
 highlightOrder: 1
@@ -14,31 +15,48 @@ tags:
   - Python
 links:
   - label: "GitHub"
-    url: "https://github.com/Hope7Happiness/sparkie"
-  - label: "Website"
-    url: "https://hope7happiness.github.io/sparkie/"
-  - label: "Demo"
-    url: "https://youtu.be/-kOeUK9_kIs"
-  - label: "Presentation"
-    url: "https://bowenyu066.github.io/sparkie/"
+    url: "https://github.com/bowenyu066/sparkie"
 draft: false
 ---
 
-![Sparkie workspace with task progress and a generated report](/images/projects/sparkie/real-demo.png)
+AI agents are great tools, but they still live in a separate chat window. You stop the meeting, open ChatGPT, paste in what everyone just said, wait, then copy the answer back ... and by then the conversation has moved on. **So why not let the agent join the Zoom call itself, listen like a real teammate, and get work done while we keep talking?**
 
-AI agents are good tools, but they still live in a separate chat window. Why not let ChatGPT join our Zoom meetings, act as a real teammate, listen to the discussion, and get work done while we keep talking?
+That's **Sparkie**. It joins your meeting as a participant, stays quiet while people talk among themselves, and jumps in when someone turns to it, even if they never say its name. Need some research, a draft, or a bit of code? Sparkie hands it to agents working in the background, keeps chatting in the meantime, and waits for a natural pause before telling you what it found. It's open source, so you can [try it yourself](https://github.com/bowenyu066/sparkie)!
 
-This is what we have built, [Sparkie](https://hope7happiness.github.io/sparkie/); it closes the loop between conversation and action. Participants can ask Sparkie to act on anything they hope to do. It can answer questions about the discussion, research an idea, write a document, code on projects, then bring the result back through voice and a shared workspace. The conversation itself became the input to the work. (Check out our cool [demo video](https://youtu.be/-kOeUK9_kIs) for a real meeting example!)
+![Sparkie's meeting board during a replayed outage review](/images/projects/sparkie/board.png)
 
-![Workflow](/images/projects/sparkie/workflow.png)
+Sparkie started as a weekend hack at HackMIT 2026, and we kept going with it as our final project for MIT 6.S978 (Fall 2026). The question we wanted to answer: **can careful engineering around an existing voice model (such as GPT-Realtime), without retraining it, turn it into a good meeting colleague?**
 
-The above diagram shows the workflow of Sparkie. In our design, we separate the voice conversation from background execution.
+## Why meetings are hard
 
-- The voice agent is powered by GPT Realtime-2.1 and handles low-latency spoken responses and semantic turn detection. In parallel with it, a Deepgram transcription worker continually transcribes participant tracks and stores them in a shared workspace.
-- GPT Realtime-2.1 will delegate tasks to a backend agent if the task requires tool usage or file access. In our setup, this agent can be either a fast model (SWE 1.6 Fast) to handle simple tasks or a deep reasoning model (GPT 6 Astra, GPT 5.6 Sol, etc.) to handle complicated tasks.
-- The Backend agent has access to the full transcription from Deepgram, and is free to use any tools or even call more subagents to complete the task. Whenever it finishes, the result will be sent back to the voice agent, which will then present it to the meeting participants.
-- To avoid waking up the voice agent for every single turn, we use a fast model (Gemini 3.5 Flash) to decide whether a turn calls for Sparkie to respond within < 1 second. In this way, Sparkie can retain full access to all recent conversation context, but only respond when necessary.
+Voice models like GPT Realtime are built for one person talking to one assistant, so they reply the moment you stop talking. That's great in a one-on-one chat ... and pretty awkward in a meeting, where people mostly talk *to each other*. A good meeting colleague needs to do three things these models don't. It should speak only when it's addressed or actually has something worth saying. It should take on real work, and even offer help before anyone asks. And it should keep track of who said what, so that "the second option" means something, and only the right person's "yes" counts.
 
-Sparkie is a hackathon project built with the joint effort from [@Hope7Happiness](https://github.com/Hope7Happiness) and [@YIFANK](https://github.com/YIFANK) at HackMIT 2026. Our next goal is to make Sparkie an even more proactive and useful teammate, capable of taking initiative even when not explicitly asked. We also hope to extend Sparkie to support more meeting platforms and integrate with more tools. Contact us if you are interested in collaborating on this project!
+## How it works
 
-![Group photo of the Sparkie team](/images/projects/sparkie/group-photo.jpeg)
+![Sparkie's architecture](/images/projects/sparkie/architecture.png)
+
+The trick is to wrap one GPT-Realtime-2.1 session in a few small parts, each in charge of a single decision. Zoom gives every speaker their own audio track, so each line of the transcript comes with a name attached. On the **fast track**, a wake check reads every new line and decides in a fraction of a second whether it's meant for Sparkie, and only then is the voice allowed to reply. Real work goes to the **slow track**, where Codex or Claude agents run in parallel while a *scout* follows the whole meeting, spots things nobody has picked up yet, and lines up remarks for later. The scout takes a few seconds per call, which is way too slow for live conversation, so it leaves behind **quick yes/no checks on every new line** that can release a remark at just the right moment, or drop it once it no longer fits.
+
+## So, does it work?
+
+Pretty well, actually! On the Duplex-MPE benchmark, Sparkie stayed silent when nobody was talking to it 99.7% of the time, while still answering more requests correctly than any published full-duplex speech model. Our favorite comparison: when one person asked *another* person a question and paused, the voice model on its own jumped in all 50 times. Inside Sparkie, it jumped in zero times.
+
+![Duplex-MPE: Sparkie answers more requests correctly than published full-duplex speech models while staying silent when not addressed](/images/projects/sparkie/duplex-mpe.png)
+
+Knowing who's speaking turned out to matter a lot. On MP-Bench, just adding speaker names took Sparkie's acceptable debate verdicts from 34% to 81%.
+
+![MP-Bench accuracy and reply latency](/images/projects/sparkie/mp-bench.png)
+
+The part we spent the most time engineering, long background work happening *inside* a live conversation, isn't covered by any benchmark. So we ran Sparkie through more than a dozen Zoom and simulated meetings of up to 30 minutes. It stayed out of side conversations, kept chatting while its workers researched and drafted in parallel, and restarted or cancelled tasks whenever people changed their minds. The price is speed: Sparkie replies about two seconds slower than the voice model alone.
+
+My favorite moment came during our final presentation. With Sparkie in the meeting and its initiative turned all the way up, I asked the audience whether we could engineer around existing voice models to make them good meeting colleagues ... and Sparkie spoke up on its own to answer!
+
+## Where it all started
+
+![The HackMIT workflow](/images/projects/sparkie/workflow.png)
+
+The very first version came together over one weekend at HackMIT 2026, and it already split the voice conversation from the background work. A voice agent handled the talking, Deepgram transcribed everyone into a shared workspace, a backend agent picked up any task that needed tools or files, and a fast model decided in under a second whether Sparkie should respond at all. Check out the [demo video](https://youtu.be/-kOeUK9_kIs) for a real meeting from that weekend, and the [hackathon presentation](/sparkie/) too!
+
+Huge shout out to my wonderful teammates: [Yeyin Zhu](https://github.com/Evaaaz) and [Zehua Wang](https://github.com/zehuaw1) for taking Sparkie much further in 6.S978, and [@Hope7Happiness](https://github.com/Hope7Happiness) and [@YIFANK](https://github.com/YIFANK) for building the first version with me at HackMIT. If you'd like to collaborate on Sparkie, feel free to reach out!
+
+![Group photo of the HackMIT Sparkie team](/images/projects/sparkie/group-photo.jpeg)
