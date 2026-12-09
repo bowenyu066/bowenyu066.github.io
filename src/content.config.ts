@@ -54,6 +54,7 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
     excerpt: z.string(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),

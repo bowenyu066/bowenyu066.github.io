@@ -30,7 +30,7 @@ const formatDate = (date) => new Intl.DateTimeFormat('en', {
       <a class="back-link" href="/projects/">← Projects</a>
       <header class="article-header">
         <h1>{data.title}</h1>
-        <p class="article-meta">{formatDate(data.date)}</p>
+        <p class="article-meta">{formatDate(data.date)}{data.updated && <>, last updated {formatDate(data.updated)}</>}</p>
         {data.links && (
           <div class="article-actions">
             {data.links.map((link) => (
