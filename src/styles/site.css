@@ -658,6 +658,14 @@ p {
   background: var(--surface);
 }
 
+.prose video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 1.2rem auto;
+  background: var(--surface);
+}
+
 .prose blockquote {
   margin: 1.2rem 0;
   padding-left: 1rem;
