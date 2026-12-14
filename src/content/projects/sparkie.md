@@ -1,10 +1,10 @@
 ---
 title: "Sparkie"
 date: 2026-09-20
-updated: 2026-12-09
+updated: 2026-12-13
 excerpt: "A voice agent that takes part in Zoom meetings like a colleague, from HackMIT 2026 to our MIT 6.S978 final project."
-image: "/images/projects/sparkie/board.png"
-imageAlt: "Sparkie's meeting board, with what Sparkie last said, the work it is doing, and the open needs in the meeting"
+image: "/images/projects/sparkie/film.jpg"
+imageAlt: "A six-person video meeting with Sparkie in one of the tiles, listening"
 showHeroImage: false
 highlighted: true
 highlightOrder: 1
@@ -14,6 +14,8 @@ tags:
   - Zoom
   - Python
 links:
+  - label: "Website"
+    url: "https://bowenyu066.github.io/sparkie/"
   - label: "GitHub"
     url: "https://github.com/bowenyu066/sparkie"
 draft: false
@@ -23,7 +25,7 @@ AI agents are great tools, but they still live in a separate chat window. You st
 
 That's **Sparkie**. It joins your meeting as a participant, stays quiet while people talk among themselves, and jumps in when someone turns to it, even if they never say its name. Need some research, a draft, or a bit of code? Sparkie hands it to agents working in the background, keeps chatting in the meantime, and waits for a natural pause before telling you what it found. It's open source, so you can [try it yourself](https://github.com/bowenyu066/sparkie)!
 
-![Sparkie's meeting board during a replayed outage review](/images/projects/sparkie/board.png)
+<video controls playsinline preload="none" poster="/images/projects/sparkie/film.jpg" src="https://bowenyu066.github.io/sparkie/media/sparkie-film.mp4" aria-label="A four-minute film of Sparkie in a planning meeting"></video>
 
 Sparkie started as a weekend hack at HackMIT 2026, and we kept going with it as our final project for MIT 6.S978 (Fall 2026). The question we wanted to answer: **can careful engineering around an existing voice model (such as GPT-Realtime), without retraining it, turn it into a good meeting colleague?**
 
@@ -55,8 +57,8 @@ My favorite moment came during our final presentation. With Sparkie in the meeti
 
 ![The HackMIT workflow](/images/projects/sparkie/workflow.png)
 
-The very first version came together over one weekend at HackMIT 2026, and it already split the voice conversation from the background work. A voice agent handled the talking, Deepgram transcribed everyone into a shared workspace, a backend agent picked up any task that needed tools or files, and a fast model decided in under a second whether Sparkie should respond at all. Check out the [demo video](https://youtu.be/-kOeUK9_kIs) for a real meeting from that weekend, and the [hackathon presentation](/sparkie/) too!
+The very first version came together over one weekend at HackMIT 2026, and it already split the voice conversation from the background work. A voice agent handled the talking, Deepgram transcribed everyone into a shared workspace, a backend agent picked up any task that needed tools or files, and a fast model decided in under a second whether Sparkie should respond at all. Check out the [demo video](https://youtu.be/-kOeUK9_kIs) for a real meeting from that weekend, and the [hackathon presentation](/sparkie-hackmit/) too!
 
-Huge shout out to my wonderful teammates: [Yeyin Zhu](https://www.linkedin.com/in/yeyin-zhu-571b072a4/) and [Zehua Wang](https://zehuaw1.github.io/) for taking Sparkie much further in 6.S978, and [@Hope7Happiness](https://github.com/Hope7Happiness) and [@YIFANK](https://github.com/YIFANK) for building the first version with me at HackMIT. If you'd like to collaborate on Sparkie, feel free to reach out!
+Huge shout out to my wonderful teammates: [Yeyin Zhu](https://www.linkedin.com/in/yeyin-zhu-571b072a4/) and [Zehua Wang](https://zehuaw1.github.io/) for taking Sparkie much further in 6.S978, and [Hanhong Zhao](https://hope7happiness.github.io/) and [Yifan Kang](https://yifank.github.io/) for building the first version with me at HackMIT. If you'd like to collaborate on Sparkie, feel free to reach out!
 
 ![Group photo of the HackMIT Sparkie team](/images/projects/sparkie/group-photo.jpeg)
